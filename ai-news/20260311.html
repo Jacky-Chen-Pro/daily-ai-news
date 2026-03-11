@@ -5,53 +5,189 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>每日 AI 重点新闻 · 2026-03-11</title>
 <style>
-  :root { --bg:#0b1220; --panel:#0f1a33; --card:#0f1730; --text:#e7ecff; --muted:#a8b3d6; --link:#8ab4ff; --border:rgba(255,255,255,0.08); }
-  body { margin:0; background:linear-gradient(180deg,var(--bg),#070b14 60%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
-  a { color:var(--link); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
-  header { padding: 18px 18px; border:1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,0.03); }
-  h1 { margin:0 0 8px 0; font-size: 22px; }
-  .meta { color:var(--muted); font-size: 13px; }
+  :root {
+    --bg0:#06070b;
+    --bg1:#0b1020;
+    --card: rgba(255,255,255,0.06);
+    --card2: rgba(255,255,255,0.08);
+    --text:#f4f7ff;
+    --muted:#b7c0e6;
+    --link:#7dd3fc;
+    --border: rgba(255,255,255,0.12);
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    --accent1: #a78bfa;
+    --accent2: #22d3ee;
+    --accent3: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0;
+    color: var(--text);
+    font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(1200px 600px at 20% 0%, rgba(167,139,250,0.18), transparent 60%),
+      radial-gradient(900px 500px at 80% 10%, rgba(34,211,238,0.16), transparent 60%),
+      radial-gradient(900px 600px at 60% 90%, rgba(52,211,153,0.12), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg0) 70%);
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 70px; }
+
+  header {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .hero { padding: 18px 18px 16px; }
+  h1 { margin:0 0 8px 0; font-size: 22px; letter-spacing: .2px; }
+  .meta { color: var(--muted); font-size: 13px; display:flex; gap: 10px; flex-wrap: wrap; }
+  .chips { margin-top: 10px; display:flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .panel {
+    display:grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 12px;
+    padding: 0 18px 18px;
+  }
+
+  .box {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    padding: 12px 12px;
+  }
+  .box h2 { margin: 0 0 8px; font-size: 14px; color: #e9eeff; }
+  .box ul { margin:0; padding-left: 18px; color: #d8defa; font-size: 13px; line-height: 1.55; }
+
+  .toc { display:flex; flex-direction: column; gap: 6px; }
+  .toc a {
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.03);
+    color: #e6ebff;
+    font-size: 12.5px;
+  }
+  .toc a:hover { background: rgba(255,255,255,0.06); text-decoration:none; }
+
   .grid { display:grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
-  .card { border:1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,0.03); padding: 16px 16px; }
-  .kicker { color:var(--muted); font-size: 12px; margin-bottom: 6px; }
-  h2 { margin: 0 0 8px 0; font-size: 18px; line-height: 1.3; }
-  .one { margin: 6px 0 10px; color: #dfe6ff; font-size: 14px; }
-  .cols { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  h3 { margin: 10px 0 6px; font-size: 13px; color: #c7d2ff; }
-  ul { margin: 0; padding-left: 18px; color: #d2d9ff; font-size: 13px; line-height: 1.45; }
-  footer { margin-top: 18px; color: var(--muted); font-size: 12px; }
-  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
+
+  .card {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.04);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+  .card .top { padding: 14px 16px 10px; }
+  .kicker { display:flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+  }
+  .badge:first-child { border-color: rgba(167,139,250,0.35); color: #e8ddff; background: rgba(167,139,250,0.10); }
+
+  h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+  .one { color:#e9eeff; font-size: 14px; line-height: 1.45; }
+
+  .cols {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 16px 14px;
+  }
+  .col {
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.03);
+    padding: 10px 12px;
+  }
+  h3 { margin: 8px 0 6px; font-size: 13px; color: #cfe1ff; }
+  .col ul { margin: 0; padding-left: 18px; color: #d8defa; font-size: 13px; line-height: 1.52; }
+
+  .bottom { padding: 0 16px 16px; }
+  .btn {
+    display:inline-block;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(125,211,252,0.35);
+    background: rgba(125,211,252,0.10);
+    color: #dff7ff;
+    font-size: 13px;
+  }
+  .btn:hover { background: rgba(125,211,252,0.16); text-decoration:none; }
+
+  footer { margin-top: 18px; color: var(--muted); font-size: 12px; opacity: .9; }
+
+  @media (max-width: 920px) {
+    .panel { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>每日 AI 重点新闻</h1>
-      <div class="meta">日期：2026-03-11 · 生成时间：2026-03-11 14:20 · 输出为公开页面</div>
-      <div style="margin-top:10px">
-        <div style="color:var(--muted);font-size:13px;margin-bottom:6px">今日结论（先读这 3 条）</div>
-        <ul><li>Google 把 Gemini 更深地塞进 Sheets：从‘写公式/写脚本’升级到‘用自然语言改整张表’，指向更强的办公自动化。</li>
+      <div class="hero">
+        <h1>每日 AI 重点新闻</h1>
+        <div class="meta">
+          <span>日期：2026-03-11</span>
+          <span>生成时间：2026-03-11 14:20</span>
+          <span>条目：3 条</span>
+        </div>
+        <div class="chips">
+          <span class="chip">重点筛选</span>
+          <span class="chip">总结 + 分析 + 关注点</span>
+          <span class="chip">公开页面</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="box">
+          <h2>今日结论（先读这 3 条）</h2>
+          <ul><li>Google 把 Gemini 更深地塞进 Sheets：从‘写公式/写脚本’升级到‘用自然语言改整张表’，指向更强的办公自动化。</li>
 <li>OpenAI 继续补‘安全与可控’短板：用 instruction hierarchy 训练/评测模型更可靠地服从高优先级指令，核心针对 prompt injection。</li>
 <li>ChatGPT 强攻学习场景：数学/科学的交互式可视化讲解，目标是把‘解释’变成‘可操作的推导与探索’。</li></ul>
+        </div>
+        <div class="box">
+          <h2>目录</h2>
+          <div class="toc"><a href="#s1">#1 Gemini in Google Sheets just achieved stat…</a>
+<a href="#s2">#2 Improving instruction hierarchy in frontie…</a>
+<a href="#s3">#3 New ways to learn math and science in Chat…</a></div>
+        </div>
       </div>
     </header>
 
     <div class="grid">
       
-<section class="card">
-  <div class="kicker">#1 · Google AI Blog · 2026-03-10</div>
-  <h2><a href="https://blog.google/products-and-platforms/products/workspace/gemini-google-sheets-state-of-the-art/" target="_blank" rel="noopener">Gemini in Google Sheets just achieved state-of-the-art performance.</a></h2>
-  <div class="one">Gemini in Sheets 新 beta 让你用自然语言创建/整理/编辑整张表，并主打复杂分析能力。</div>
+<section class="card" id="s1">
+  <div class="top">
+    <div class="kicker"><span class="badge">#1</span><span class="badge">Google AI Blog</span><span class="badge">2026-03-10</span></div>
+    <h2><a href="https://blog.google/products-and-platforms/products/workspace/gemini-google-sheets-state-of-the-art/" target="_blank" rel="noopener">Gemini in Google Sheets just achieved state-of-the-art performance.</a></h2>
+    <div class="one">Gemini in Sheets 新 beta 让你用自然语言创建/整理/编辑整张表，并主打复杂分析能力。</div>
+  </div>
   <div class="cols">
-    <div>
+    <div class="col">
       <h3>要点</h3>
       <ul><li>核心变化：从‘帮你写公式/补全’变成‘按你的意图改表格结构与内容’（创建、组织、编辑整个 sheet）。</li>
 <li>能力边界：覆盖从基础操作到复杂数据分析；官方宣称达到 SOTA。</li>
 <li>落地形态：以 Google Workspace 生态为入口，面向日常办公数据流（表格是最常见的数据容器）。</li></ul>
     </div>
-    <div>
+    <div class="col">
       <h3>分析</h3>
       <ul><li>对你业务的意义：如果你经常做运营/选品/数据整理，‘自然语言改整张表’会显著降低数据清洗与报表制作成本，接近轻量级 agent workflow。</li>
 <li>竞争格局：这是对 Microsoft Copilot（Office）路线的正面对位；谁能把“可控 + 可复现的表格操作”做得更稳，谁就更容易吃下企业付费。</li>
@@ -62,20 +198,25 @@
 <li>隐私/合规：企业数据是否可选择不用于训练，数据出境/驻留策略。</li></ul>
     </div>
   </div>
+  <div class="bottom">
+    <a class="btn" href="https://blog.google/products-and-platforms/products/workspace/gemini-google-sheets-state-of-the-art/" target="_blank" rel="noopener">查看原文</a>
+  </div>
 </section>
 
-<section class="card">
-  <div class="kicker">#2 · OpenAI Blog（RSS 摘要） · 2026-03-10</div>
-  <h2><a href="https://openai.com/index/instruction-hierarchy-challenge" target="_blank" rel="noopener">Improving instruction hierarchy in frontier LLMs</a></h2>
-  <div class="one">OpenAI 推出/介绍 IH-Challenge：训练模型更正确地按指令优先级执行，提高抗提示注入与安全可控性。</div>
+<section class="card" id="s2">
+  <div class="top">
+    <div class="kicker"><span class="badge">#2</span><span class="badge">OpenAI Blog（RSS 摘要）</span><span class="badge">2026-03-10</span></div>
+    <h2><a href="https://openai.com/index/instruction-hierarchy-challenge" target="_blank" rel="noopener">Improving instruction hierarchy in frontier LLMs</a></h2>
+    <div class="one">OpenAI 推出/介绍 IH-Challenge：训练模型更正确地按指令优先级执行，提高抗提示注入与安全可控性。</div>
+  </div>
   <div class="cols">
-    <div>
+    <div class="col">
       <h3>要点</h3>
       <ul><li>目标：让模型在多重指令冲突时优先遵守更可信/更高层级的指令（system &gt; developer &gt; user 等）。</li>
 <li>收益：提升可控性（steerability）与对 prompt injection 的抵抗。</li>
 <li>性质：更像‘训练/评测框架 + 基准’方向，试图把安全能力变成可量化优化。</li></ul>
     </div>
-    <div>
+    <div class="col">
       <h3>分析</h3>
       <ul><li>为什么重要：现实产品里，模型经常面对网页/邮件/文档中的恶意指令注入；instruction hierarchy 做不好，所有工具调用/自动化都会变得不可信。</li>
 <li>对行业的信号：大模型从“更聪明”逐步转向“更可靠、更可控”；这会直接影响企业是否敢把模型接进关键业务流程。</li>
@@ -85,20 +226,25 @@
 <li>在真实网页环境（含混杂内容）下的提升幅度，而不只是实验环境。</li></ul>
     </div>
   </div>
+  <div class="bottom">
+    <a class="btn" href="https://openai.com/index/instruction-hierarchy-challenge" target="_blank" rel="noopener">查看原文</a>
+  </div>
 </section>
 
-<section class="card">
-  <div class="kicker">#3 · OpenAI Blog（RSS 摘要） · 2026-03-10</div>
-  <h2><a href="https://openai.com/index/new-ways-to-learn-math-and-science-in-chatgpt" target="_blank" rel="noopener">New ways to learn math and science in ChatGPT</a></h2>
-  <div class="one">ChatGPT 上线数学/科学交互式可视化讲解，强调变量、公式与概念的实时探索。</div>
+<section class="card" id="s3">
+  <div class="top">
+    <div class="kicker"><span class="badge">#3</span><span class="badge">OpenAI Blog（RSS 摘要）</span><span class="badge">2026-03-10</span></div>
+    <h2><a href="https://openai.com/index/new-ways-to-learn-math-and-science-in-chatgpt" target="_blank" rel="noopener">New ways to learn math and science in ChatGPT</a></h2>
+    <div class="one">ChatGPT 上线数学/科学交互式可视化讲解，强调变量、公式与概念的实时探索。</div>
+  </div>
   <div class="cols">
-    <div>
+    <div class="col">
       <h3>要点</h3>
       <ul><li>产品点：把讲解从文字答案升级到可交互的图示/推导过程，帮助理解公式与变量关系。</li>
 <li>目标人群：学生/自学者；但也能迁移到工程/科研的概念理解与快速演算。</li>
 <li>潜台词：教育场景是 AI 最稳定的高频使用场景之一，OpenAI 在加深护城河。</li></ul>
     </div>
-    <div>
+    <div class="col">
       <h3>分析</h3>
       <ul><li>短期价值：更像‘学习体验升级’而非模型能力突破，但会显著拉高留存与使用时长。</li>
 <li>长期价值：如果交互组件可扩展（例如物理/化学模拟、统计可视化），可能形成“学习 OS”。</li>
@@ -107,6 +253,9 @@
       <ul><li>功能对免费/Plus/Team 的覆盖差异，以及是否支持多语言/中文。</li>
 <li>是否提供题库/作业模式、教师端、或与 LMS（学习管理系统）集成。</li></ul>
     </div>
+  </div>
+  <div class="bottom">
+    <a class="btn" href="https://openai.com/index/new-ways-to-learn-math-and-science-in-chatgpt" target="_blank" rel="noopener">查看原文</a>
   </div>
 </section>
 
